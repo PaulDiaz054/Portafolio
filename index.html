@@ -1,10 +1,441 @@
 <!doctype html>
 <html>
+
 <head>
-<meta charset="utf-8">
-<title>Documento sin título</title>
+  <meta charset="utf-8" />
+  <title>MPVs Portafolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+  <div class="cursor" id="cursor"></div>
+  <div class="scanlines"></div>
+  <div class="grid-bg"></div>
+
+  <!-- ============== NAV ============== -->
+  <nav>
+    <div class="nav-logo">MPVs<span>.</span>Portafolio</div>
+    <ul class="nav-links">
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Exp.</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-tag">DESARROLLADOR WEB</div>
+      <h1 class="hero-title">
+        HOLA,<br />SOY <span class="accent">Paul Diaz</span><br /><span class="accent2">MPVs</span>.
+      </h1>
+      <p class="hero-subtitle">DEV web · DEV movil · BDD · VideoJuegos</p>
+
+      <div class="terminal-inline">
+        <div class="terminal-line">
+          <span class="prompt">~/portfolio</span>&nbsp;$&nbsp;<span class="cmd">whoami</span>
+        </div>
+        <div class="terminal-line">
+          <span class="out">→ Developer apasionado por crear experiencias únicas</span>
+        </div>
+        <div class="terminal-line" style="margin-top: 8px">
+          <span class="prompt">~/portfolio</span>&nbsp;$&nbsp;<span class="cmd">cat</span>&nbsp;<span
+            class="arg">skills.txt</span>
+        </div>
+        <div class="terminal-line">
+          <span class="out">→ React, Node.js, Mysql, PHP, JavaScript...</span>
+        </div>
+        <div class="terminal-line" style="margin-top: 8px">
+          <span class="prompt">~/portafolio</span>&nbsp;$&nbsp;<span style="
+                display: inline-block;
+                width: 10px;
+                height: 18px;
+                background: var(--neon-green);
+                vertical-align: middle;
+                animation: blink 0.8s step-end infinite;
+              "></span>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-pixel btn-primary">VER PROYECTOS</a>
+        <a href="#contact" class="btn-pixel btn-secondary">CONTACTARME</a>
+      </div>
+    </div>
+
+    <!-- Pixel sprite -->
+    <div class="sprite-wrap">
+      <svg width="120" height="160" viewBox="0 0 15 20" xmlns="http://www.w3.org/2000/svg" style="
+            image-rendering: pixelated;
+            filter: drop-shadow(0 0 12px rgba(0, 255, 136, 0.5));
+          ">
+        <rect x="3" y="0" width="9" height="7" fill="#00ff88" />
+        <rect x="4" y="1" width="7" height="5" fill="#1a1a2e" />
+        <rect x="5" y="2" width="2" height="2" fill="#00eeff" />
+        <rect x="8" y="2" width="2" height="2" fill="#00eeff" />
+        <rect x="5" y="5" width="1" height="1" fill="#00ff88" />
+        <rect x="7" y="5" width="1" height="1" fill="#00ff88" />
+        <rect x="6" y="6" width="3" height="1" fill="#00ff88" />
+        <rect x="3" y="8" width="9" height="7" fill="#16163a" />
+        <rect x="4" y="9" width="7" height="5" fill="#0a0a2e" />
+        <rect x="4" y="9" width="3" height="1" fill="#00ff88" />
+        <rect x="8" y="9" width="3" height="1" fill="#ff00aa" />
+        <rect x="5" y="11" width="5" height="1" fill="#00eeff" opacity="0.6" />
+        <rect x="5" y="13" width="3" height="1" fill="#ffee00" opacity="0.6" />
+        <rect x="0" y="8" width="3" height="5" fill="#16163a" />
+        <rect x="12" y="8" width="3" height="5" fill="#16163a" />
+        <rect x="0" y="13" width="3" height="2" fill="#00ff88" />
+        <rect x="12" y="13" width="3" height="2" fill="#00ff88" />
+        <rect x="3" y="15" width="3" height="5" fill="#0a0a2e" />
+        <rect x="9" y="15" width="3" height="5" fill="#0a0a2e" />
+        <rect x="2" y="19" width="5" height="1" fill="#ff00aa" />
+        <rect x="8" y="19" width="5" height="1" fill="#ff00aa" />
+      </svg>
+      <div style="
+            text-align: center;
+            font-family: &quot;Press Start 2P&quot;, monospace;
+            font-size: 7px;
+            color: var(--neon-green);
+            margin-top: 8px;
+            opacity: 0.7;
+          ">
+        MPVs
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== STATS ============== -->
+  <section style="padding: 0 4rem 4rem">
+    <div class="stats-row">
+      <div class="stat-block" data-corner="★">
+        <span class="stat-num" id="c1">0</span><span class="stat-label">Proyectos completados</span>
+      </div>
+      <div class="stat-block" data-corner="★">
+        <span class="stat-num" id="c2">0</span><span class="stat-label">Meses de experiencia</span>
+      </div>
+      <div class="stat-block" data-corner="★">
+        <span class="stat-num" id="c3">0</span><span class="stat-label">Nuevos Usuarios</span>
+      </div>
+      <div class="stat-block" data-corner="★">
+        <span class="stat-num" id="c4">0</span><span class="stat-label">Commits este año</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PROJECTS ============== -->
+  <section id="projects">
+    <div class="section-header">// PROYECTOS</div>
+    <h2 class="section-title">MI TRABAJO</h2>
+
+    <div class="projects-grid">
+      <!-- Proyecto 1 (Verdaderos Reales)-->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img class="project-img" src="assets/Preview-Verdaderos-Reales.webp" alt="Preview Verdaderos Reales"
+            onerror="this.style.display='none'; this.parentElement.classList.add('no-img')" />
+          <div class="project-thumb-overlay"></div>
+          <div class="project-tag-bar">
+            <span class="project-tag">React</span>
+            <span class="project-tag" style="--tag-color: var(--neon-yellow)">Upstash</span>
+            <span class="project-tag" style="--tag-color: var(--neon-pink)">Tailwindcss</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Verdaderos Reales</div>
+          <p class="project-desc">
+            Juego Web donde para conocer quien conoce mejor a los del grupo basandose en quien responde más preguntas
+            sobre cada miembro del grupo.
+          </p>
+          <div class="project-links">
+            <a target="_blank" href="https://verdaderos-reales.vercel.app/" class="project-link">Demo</a>
+            <a target="_blank" href="https://github.com/mpvs-dev/verdaderosReales" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 (Hero Hub)-->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img class="project-img" src="assets/Preview-Hero-Hub.webp" alt="Preview Hero Hub"
+            onerror="this.style.display='none'; this.parentElement.classList.add('no-img')" />
+          <div class="project-thumb-overlay"></div>
+          <div class="project-tag-bar">
+            <span class="project-tag">React</span>
+            <span class="project-tag" style="--tag-color: var(--neon-yellow)">Zustand</span>
+            <span class="project-tag" style="--tag-color: var(--neon-pink)">Phaser</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Hero Hub</div>
+          <p class="project-desc">
+            Juego de estrategia por turnos donde muchos heroes se reunen para mostrar sus habilidades en el combate.
+          </p>
+          <div class="project-links">
+            <a target="_blank" href="https://hero-hub-game.vercel.app/" class="project-link">Demo</a>
+            <a target="_blank" href="https://github.com/mpvs-dev/Hero-Hub" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 3 (Cotacachi Magico)-->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img class="project-img" src="assets/Preview-Cotacachi-Magico.webp" alt="Preview Cotacachi Magico"
+            onerror="this.style.display='none'; this.parentElement.classList.add('no-img')" />
+          <div class="project-thumb-overlay"></div>
+          <div class="project-tag-bar">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag" style="--tag-color: var(--neon-yellow)">CSS3</span>
+            <span class="project-tag" style="--tag-color: var(--neon-pink)">Chatbot</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Cotacachi Magico</div>
+          <p class="project-desc">
+            Pagina Web Creada con el fin de dar conocimiento sobre los sitios turisticos en Cotacachi-Imbabura-Ecuador.
+            (Practica)
+          </p>
+          <div class="project-links">
+            <a target="_blank" href="https://cotacachimagico.vercel.app/" class="project-link">Demo</a>
+            <a target="_blank" href="https://github.com/mpvs-dev/Cotacachi-Magico/" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 4 (DarGym)-->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img class="project-img" src="assets/Preview-DarGym.webp" alt="Preview DarGym"
+            onerror="this.style.display='none'; this.parentElement.classList.add('no-img')" />
+          <div class="project-thumb-overlay"></div>
+          <div class="project-tag-bar">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag" style="--tag-color: var(--neon-yellow)">Jquery</span>
+            <span class="project-tag" style="--tag-color: var(--neon-pink)">AdminLTE</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">DarGym</div>
+          <p class="project-desc">
+            Aplicación Web para el manejo de las membresias, pagos y generación de estadisticas para un gimnasio local.
+          </p>
+          <div class="project-links">
+            <a href="#" class="project-link unavailable">Demo</a>
+            <a target="_blank" href="https://github.com/mpvs-dev/DarGym" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 5 (Funvid)-->
+      <div class="project-card">
+        <div class="project-thumb">
+          <img class="project-img" src="assets/Preview-Funvid.webp" alt="Preview Funvid"
+            onerror="this.style.display='none'; this.parentElement.classList.add('no-img')" />
+          <div class="project-thumb-overlay"></div>
+          <div class="project-tag-bar">
+            <span class="project-tag">WordPress</span>
+            <span class="project-tag" style="--tag-color: var(--neon-yellow)">Donorbox</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">FUNVID</div>
+          <p class="project-desc">
+            Pagina Web Creada para dar conocimiento de las actividades realizadas por la Fundación Vida, Futuro y
+            Esperanza.
+          </p>
+          <div class="project-links">
+            <a target="_blank" href="https://funvid.org/" class="project-link">Demo</a>
+            <a href="#" class="project-link unavailable">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============== SKILLS ============== -->
+  <section id="skills">
+    <div class="section-header">// HABILIDADES</div>
+    <h2 class="section-title">MI STACK</h2>
+
+    <div style="margin-bottom: 2rem">
+      <div class="skills-category" style="color: var(--neon-cyan)">
+        Desarrollo Web
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip" style="--accent: #777bb4">
+          <span>⬡</span>PHP<span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #e34f26">
+          <span>⬡</span>HTML5<span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #663399">
+          <span>⬡</span>CSS3<span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #f7df1e">
+          <span>⬡</span>JavaScript<span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #0769AD">
+          <span>⬡</span>Jquery<span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #21759B">
+          <span>⬡</span>WordPress<span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #61dafb">
+          <span>⬡</span>React<span class="skill-pct">50%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #3178c6">
+          <span>⬡</span>TypeScript<span class="skill-pct">30%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #5C73E7">
+          <span>⬡</span>Express.js<span class="skill-pct">30%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #06B6D4">
+          <span>⬡</span>Tailwindcss<span class="skill-pct">30%</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem">
+      <div class="skills-category" style="color: var(--neon-pink)">
+        Desarrollo Movil
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip" style="--accent: #F89820">
+          <span>⬡</span>Java<span class="skill-pct">85%</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem">
+      <div class="skills-category" style="color: var(--neon-blue)">
+        Base de Datos
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip" style="--accent: #4479A1">
+          <span>⬡</span>Mysql<span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #003B57">
+          <span>⬡</span>SQLite<span class="skill-pct">50%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #00E9A3">
+          <span>⬡</span>Upstash<span class="skill-pct">60%</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skills-category" style="color: var(--neon-yellow)">
+        Herramientas
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip" style="--accent: #F03C2E">
+          <span>⬡</span>Git<span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #3DDC84">
+          <span>⬡</span>Android Studio<span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #007ACC">
+          <span>⬡</span>VS Code<span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #C41C87">
+          <span>⬡</span>Dreamweaver<span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-chip" style="--accent: #FF6C37">
+          <span>⬡</span>Postman<span class="skill-pct">90%</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============== EXPERIENCE ============== -->
+  <section id="experience">
+    <div class="section-header">// EXPERIENCIA</div>
+    <h2 class="section-title">MI HISTORIA</h2>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Ago 2023 → Sep 2023</div>
+        <div class="tl-role">WordPress Developer</div>
+        <div class="tl-company">GAD Municipal de San Antonio · Ibarra, Ecuador</div>
+        <p class="tl-desc">
+          Rediseño de la pagina web institucional, optimización de los recursos existentes, disminución de paginas sin
+          sentido, creación de nuevas noticias.
+        </p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Mar 2023 → Dic 2025</div>
+        <div class="tl-role">Full Stack Developer</div>
+        <div class="tl-company">Fundación Vida, Futuro y Bienestar · Atuntaqui, Ecuador</div>
+        <p class="tl-desc">
+          Creación de la pagina web institucional para la comunicación de todas las actividades, más ayuda tecnica con
+          archivos y organización de documentos digitales.
+      </div>
+  </section>
+
+  <!-- ============== CONTACT ============== -->
+  <section id="contact">
+    <div class="section-header">// CONTACTO</div>
+    <h2 class="section-title">¡HABLEMOS!</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>
+          ¿Tienes un proyecto interesante o quieres colaborar? Escríbeme y
+          creemos algo genial juntos. Siempre abierto a nuevas ideas y
+          desafíos.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:pd1004405054@gmail.com" class="contact-item">
+            <span class="ci-icon">[M]</span>pd1004405054@gmail.com
+          </a>
+          <a href="https://github.com/mpvs-dev" class="contact-item" target="_blank" rel="noopener">
+            <span class="ci-icon">[G]</span>MPVs-dev
+          </a>
+          <a href="https://www.linkedin.com/in/mpv-dev/" class="contact-item" target="_blank" rel="noopener">
+            <span class="ci-icon">[L]</span>Paul Diaz
+          </a>
+        </div>
+      </div>
+      <!-- 
+      <div class="terminal-form">
+        <div class="terminal-bar">
+          <div class="t-dot r"></div>
+          <div class="t-dot y"></div>
+          <div class="t-dot g"></div>
+          <span style="margin-left: 8px">nuevo_mensaje.sh</span>
+        </div>
+        <div class="terminal-form-body">
+          <div class="t-field">
+            <label class="t-label" for="f-name">nombre</label>
+            <input class="t-input" id="f-name" type="text" placeholder="Tu nombre" />
+          </div>
+          <div class="t-field">
+            <label class="t-label" for="f-email">email</label>
+            <input class="t-input" id="f-email" type="email" placeholder="tu@correo.com" />
+          </div>
+          <div class="t-field">
+            <label class="t-label" for="f-msg">mensaje</label>
+            <textarea class="t-input" id="f-msg" placeholder="Cuéntame tu idea..."></textarea>
+          </div>
+          <button class="t-submit" onclick="handleSubmit()">
+            [ ENVIAR MENSAJE → ]
+          </button>
+        </div>
+      </div>
+-->
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 MPVs — Portafolio</div>
+  </footer>
+  <script src="script.js"></script>
 </body>
+
 </html>
