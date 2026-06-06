@@ -43,7 +43,7 @@ const obs = new IntersectionObserver(
       if (e.isIntersecting) {
         animCount(document.getElementById("c1"), totalProyectos, 1500);
         animCount(document.getElementById("c2"), experiencia, 1200);
-        animCount(document.getElementById("c3"), 12, 1400);
+        animCount(document.getElementById("c3"), 0, 1400);
         animCount(document.getElementById("c4"), 847, 2000);
         obs.disconnect();
       }
